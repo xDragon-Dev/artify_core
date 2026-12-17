@@ -13,11 +13,8 @@ impl ArtChar {
         self.custom_char[0].chars().count()
     }
 
-    pub fn default() -> Self {
-        ArtChar {
-            character: ' ',
-            custom_char: [String::from("░"), String::from("░"), String::from("░")],
-        }
+    pub fn is_empty(&self) -> bool {
+        self.len().eq(&0)
     }
 
     pub fn len_prev(character: &char) -> usize {
@@ -31,7 +28,16 @@ impl ArtChar {
                 return c.len();
             }
         }
-        return ArtChar::default().len();
+        ArtChar::default().len()
+    }
+}
+
+impl Default for ArtChar {
+    fn default() -> Self {
+        ArtChar {
+            character: ' ',
+            custom_char: [String::from("░"), String::from("░"), String::from("░")],
+        }
     }
 }
 

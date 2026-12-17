@@ -84,8 +84,7 @@ impl<'a> Formatter<'a> {
 
         let spaced_out_letters = Formatter::space_out_letters(modified, self.letter_spacer);
         let adjusted = Formatter::adjust(spaced_out_letters, self.line_limit, self.word_spacer);
-        let aligned = Formatter::align(adjusted, self.align, self.line_limit, self.padding_spacer);
-        aligned
+        Formatter::align(adjusted, self.align, self.line_limit, self.padding_spacer)
     }
 
     fn space_out_letters(string: String, letter_spacer: char) -> String {
@@ -146,7 +145,7 @@ impl<'a> Formatter<'a> {
         let mut new_lines = Vec::new();
 
         for line in string.lines() {
-            let line_len = ArtString::len_prev(&line);
+            let line_len = ArtString::len_prev(line);
 
             if line_len > line_limit {
                 return string;
@@ -157,7 +156,7 @@ impl<'a> Formatter<'a> {
             let (left_padding, right_padding) = match align {
                 Align::Left => (0, total_padding),
                 Align::Center => {
-                    if total_padding % 2 == 0 {
+                    if total_padding.is_multiple_of(2) {
                         (total_padding / 2, total_padding / 2)
                     } else {
                         ((total_padding / 2) + 1, total_padding / 2)
@@ -169,7 +168,7 @@ impl<'a> Formatter<'a> {
             let mut aligned_str = String::with_capacity(line_limit);
 
             (0..left_padding).for_each(|_| aligned_str.push(padding_spacer));
-            aligned_str.push_str(&line);
+            aligned_str.push_str(line);
             (0..right_padding).for_each(|_| aligned_str.push(padding_spacer));
 
             new_lines.push(aligned_str);
